@@ -4708,14 +4708,6 @@
     "report": true
   },
   {
-    "line": "Head Engineer: ...what, are you asleep or something? Of course there was a bug, we just fixed it!",
-    "report": true
-  },
-  {
-    "line": "Head Engineer: D'you really care about getting his name right, or what? Anyways, the exit's through the water cooling system back the way you got here, it hooks up to the sewer exit.",
-    "report": true
-  },
-  {
     "line": "Headmaster: To learn of the Corru",
     "report": true
   },
@@ -112837,5 +112829,13 @@
   {
     "line": "Aledar: I have something I wanted to get you involved in- but you'll need to do some training first. Come back when you're level 8, alright?",
     "file": "mushroomman-aledar-4"
+  },
+  {
+    "line": "Head Engineer: ...what, are you asleep or something? Of course there was a bug, we just fixed it!",
+    "file": "heartofllevigar-headengineer-13"
+  },
+  {
+    "line": "Head Engineer: D'you really care about getting his name right, or what? Anyways, the exit's through the water cooling system back the way you got here, it hooks up to the sewer exit.",
+    "file": "heartofllevigar-headengineer-14"
   }
 ]
