@@ -2312,10 +2312,6 @@
     "report": true
   },
   {
-    "line": "Daxe: So go on. I don't have anything to tell you.",
-    "report": true
-  },
-  {
     "line": "Death: ...ONE LAST THING. YOU HAVE NOT YET ENTIRELY REINTEGRATED INTO YOUR BODY.",
     "report": true
   },
@@ -112841,5 +112837,9 @@
   {
     "line": "Captain Ragon: I understand. We have time until the corrupted forces arrive, so go prepare.",
     "file": "elementalexercise-captainragon-40"
+  },
+  {
+    "line": "Daxe: So go on. I don't have anything to tell you.",
+    "file": "anironheartpart2-daxe-13"
   }
 ]
