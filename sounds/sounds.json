@@ -18363,19 +18363,11 @@
   },
   {
     "line": "Aledar: Perfect! Well, no time better than the present! Let's get going.",
-    "file": "takingthetower-aledar-34"
+    "file": "takingthetower-aledar-9"
   },
   {
     "line": "Aledar: Oh, wait. There's a stop we've got to make first. Follow me to the Item Upgrader!",
-    "file": "takingthetower-aledar-35"
-  },
-  {
-    "line": "Aledar: Oh. Alright.",
-    "file": "takingthetower-aledar-36"
-  },
-  {
-    "line": "Aledar: Well, I'll still be here for a while. If you change your mind, let me know!",
-    "file": "takingthetower-aledar-37"
+    "report": true
   },
   {
     "line": "Tasim: soldier, hello! This place really is nice, isn't it? I'd like to stay a while longer before moving on towards Detlas, but I'll be ready soon.",
