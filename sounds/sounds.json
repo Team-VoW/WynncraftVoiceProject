@@ -856,10 +856,6 @@
     "report": true
   },
   {
-    "line": "Apprentice Arkech: Your excellency! Th-th-they've risen!",
-    "report": true
-  },
-  {
     "line": "Arakadicus: You've come so far, haven't you? And my babies are just so hungry... You'll make a fine meal for them... hehehe...",
     "report": true
   },
@@ -1316,39 +1312,11 @@
     "report": true
   },
   {
-    "line": "Barkeep: Anythin' is possible. If ya have [16 Emeralds] to spare, that is.",
-    "report": true
-  },
-  {
-    "line": "Barkeep: Anythin' to drink?",
-    "report": true
-  },
-  {
     "line": "Barkeep: Hello there soldier! What can I get you?",
     "report": true
   },
   {
-    "line": "Barkeep: Hey! They paid for yer drink, ya know. Ya could at least try to be courteous.",
-    "report": true
-  },
-  {
-    "line": "Barkeep: Hey, Drucksh. Hey, can you hear me? Hey!",
-    "report": true
-  },
-  {
-    "line": "Barkeep: One Nemract Whiskey, shipwrecked against the rocks, comin' right up.",
-    "report": true
-  },
-  {
-    "line": "Barkeep: This nice fella got ya a drink. A Nemract Whiskey, yer favourite.",
-    "report": true
-  },
-  {
     "line": "Barkeep: Two Nemract Whiskeys, comin' right up!",
-    "report": true
-  },
-  {
-    "line": "Barkeep: Well, call me if ya need anythin' else.",
     "report": true
   },
   {
@@ -3016,83 +2984,11 @@
     "report": true
   },
   {
-    "line": "Drucksh: ... B-brother! What are y-you doing here?",
-    "report": true
-  },
-  {
     "line": "Drucksh: Aaaagghh... mmhhhgg...",
     "report": true
   },
   {
-    "line": "Drucksh: Aauuughh... s-something... mmmmgh... to... drink... aaaughh...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Aauuughh... W-what d'you want?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Anyway, the Bishop gave me a bit of money for my troubles and sent me on my merry way. Then, I ended up here, and haven't left since!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Gave 'im a proper funeral and everything. Shame my dear, oh so dear brother couldn't attend. What kind of person can't be there for their own brother's funeral, y'know?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: He's our brother, your priestliness! Let us w-worry about 'im and you can worry about your great cow in the sky, or whatever it is.",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Hey! I'm not leaving without my brother! No way, pal!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Hey! Priest man, guy, whatever! Where's my brother!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Hey, soldier! We're leaving, right now! W-we're gonna find that will!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Mmmmmgghh... aaauuughh... need... mmgh... more...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Now's our chance, pal! Go find my brother in the crypts! I-I'll stay behind, guarding the rear!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Oh! Right, the will!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Oh, it's you! Aaaagghh... Thank you for what you did for us, it's... mmhhhgg... really appreciated...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Oh, s-shut up. I c-can pay for my own drinks!",
-    "report": true
-  },
-  {
     "line": "Drucksh: Out of m-m-my house, st-str-weirdo!",
-    "report": true
-  },
-  {
-    "line": "Drucksh: So... W-what did you want?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: So, as I already told you... There ain't no will, pal! Forget it.",
-    "report": true
-  },
-  {
-    "line": "Drucksh: So then why did the Bishop...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: S-stop! Hold your horses... That would mean...",
     "report": true
   },
   {
@@ -3101,42 +2997,6 @@
   },
   {
     "line": "Drucksh: There must be something to make him talk at the nearby Potion Shop...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Ughhhhhh... W-what is it now?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Well, I couldn't be there either, bein' here and all, but that's besides the point...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Well, i-if it's for his sake, then I c-can hardly refuse, can I?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: W-well... I-I thought I'd take responsibility for our family for once...",
-    "report": true
-  },
-  {
-    "line": "Drucksh: W-what? Sayleros told you about a will, a-and about money too, t-that brother left us?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: W-will? W-what will?",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Yeah, there ain't no will, pal. After brother died, those Bovemists came and picked 'im up.",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Y-yes, I know all that, y-your priestliness. But where's my brother? I want to see 'im.",
-    "report": true
-  },
-  {
-    "line": "Drucksh: Y-you're back! Did you find 'im?",
     "report": true
   },
   {
@@ -7707,63 +7567,11 @@
     "report": true
   },
   {
-    "line": "Sayleros: Ah, it's good to see you again, pal! I apologize for not inviting you to the celebrations, but you seemed rather busy!",
-    "report": true
-  },
-  {
     "line": "Sayleros: Did you get my brother to talk? Getting alcohol shouldn't be too hard in Nemract.",
     "report": true
   },
   {
-    "line": "Sayleros: Drucksh! Likewise, what are you doing here?",
-    "report": true
-  },
-  {
-    "line": "Sayleros: Drucksh shouldn't be hard to find, he usually spends his time in the bar in Nemract. Just follow this road out of Detlas to get there.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: Hey! Don't put that down there",
-    "report": true
-  },
-  {
-    "line": "Sayleros: Hey, brother, why don't we head to the ol' watering hole. For old brother's sake.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: If you could go to Nemract and see if Drucksh has the will, I would be forever in your debt, pal.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: I had to leave it all to my younger brother, Drucksh. He's still in Nemract, but well, he's not the most reliable...",
-    "report": true
-  },
-  {
-    "line": "Sayleros: I thought I wouldn't live to see the day! Here I was, worried Drucksh wouldn't cooperate, but it seems like the two of you've got it all under control after all.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: My older brother had amassed quite some wealth before he passed. He should have left us part of it in his will, only I don't exactly trust Drucksh to handle it...",
-    "report": true
-  },
-  {
-    "line": "Sayleros: Oh, hello there, adventurer! I was just looking for someone like you! My name is Sayleros. I lived in Nemract my whole life, but recently decided to move to Detlas.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: Please, take these as proof of my gratitude, pal. You really helped us out, in more ways than one.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: That's right, your priestliness! Here, I'll take the will.",
-    "report": true
-  },
-  {
     "line": "Sayleros: You look like an adventurer in need of some work, pal. I have need of your services, but you'll need to be level 20 at least.",
-    "report": true
-  },
-  {
-    "line": "Sayleros: You see, my older brother just passed. I would have taken care of it, if only I weren't so busy with the move!",
     "report": true
   },
   {
@@ -112857,5 +112665,285 @@
   {
     "line": "Gale: Nah, you're just jealous of my radiant complexion.",
     "file": "frumasecretdiscoveries-gale-34"
+  },
+  {
+    "line": "Apprentice Arkech: Your excellency! Th-th-they've risen!",
+    "file": "brothersreturn-apprenticearkech-1"
+  },
+  {
+    "line": "Barkeep: Anythin' to drink?",
+    "file": "brothersreturn-barkeep-1"
+  },
+  {
+    "line": "Barkeep: Anythin' is possible. If ya have [16 Emeralds] to spare, that is.",
+    "file": "brothersreturn-barkeep-2"
+  },
+  {
+    "line": "Barkeep: One Nemract Whiskey, shipwrecked against the rocks, comin' right up.",
+    "file": "brothersreturn-barkeep-3"
+  },
+  {
+    "line": "Barkeep: Hey, Drucksh. Hey, can you hear me? Hey!",
+    "file": "brothersreturn-barkeep-4"
+  },
+  {
+    "line": "Barkeep: This nice fella got ya a drink. A Nemract Whiskey, yer favourite.",
+    "file": "brothersreturn-barkeep-5"
+  },
+  {
+    "line": "Barkeep: Hey! They paid for yer drink, ya know. Ya could at least try to be courteous.",
+    "file": "brothersreturn-barkeep-6"
+  },
+  {
+    "line": "Barkeep: Well, call me if ya need anythin' else.",
+    "file": "brothersreturn-barkeep-7"
+  },
+  {
+    "line": "Bishop Kaideus: Yes, yes. A little more to the right! Hurry!",
+    "file": "brothersreturn-bishopkaideus-1"
+  },
+  {
+    "line": "Bishop Kaideus: Oh, it's you. For your information, the proper term of address is your excellency.",
+    "file": "brothersreturn-bishopkaideus-2"
+  },
+  {
+    "line": "Bishop Kaideus: You may have forgotten already, but I unfortunately must inform you that your brother is indeed dead.",
+    "file": "brothersreturn-bishopkaideus-3"
+  },
+  {
+    "line": "Bishop Kaideus: You! Talk some sense into your, um, friend here. We buried his brother in the crypt here some time ago.",
+    "file": "brothersreturn-bishopkaideus-4"
+  },
+  {
+    "line": "Bishop Kaideus: Now, please leave this peaceful house of worship, you're causing a ruckus. I have some quite important business to attend to, you see.",
+    "file": "brothersreturn-bishopkaideus-5"
+  },
+  {
+    "line": "Bishop Kaideus: As I already told you, your brother is dead and buried. It's not like-",
+    "file": "brothersreturn-bishopkaideus-6"
+  },
+  {
+    "line": "Bishop Kaideus: They've what!? Holy Bovine! It's even worse than I feared!",
+    "file": "brothersreturn-bishopkaideus-7"
+  },
+  {
+    "line": "Bishop Kaideus: You, soldier! You better not stick your nose in this! It's not for the likes of you to mess with the affairs of the church!",
+    "file": "brothersreturn-bishopkaideus-8"
+  },
+  {
+    "line": "Bishop Kaideus: You better not stick your nose in this, soldier! It's not for the likes of you to mess with the affairs of the church!",
+    "file": "brothersreturn-bishopkaideus-9"
+  },
+  {
+    "line": "Bishop Kaideus: As I've already told you a thousand times, I don't know what will you're talking about! Besides, I don't have the time for this!",
+    "file": "brothersreturn-bishopkaideus-10"
+  },
+  {
+    "line": "Bishop Kaideus: I certainly hope you didn't use the usual methods of your sort...",
+    "file": "brothersreturn-bishopkaideus-11"
+  },
+  {
+    "line": "Bishop Kaideus: Under control!? This... This... renegade stormed into the crypts and k-k-killed your brother!",
+    "file": "brothersreturn-bishopkaideus-12"
+  },
+  {
+    "line": "Bishop Kaideus: Were it not for our teachings, I would not let you set even one singular toe upon this holy ground after what you did.",
+    "file": "brothersreturn-bishopkaideus-13"
+  },
+  {
+    "line": "Bishop Kaideus: You! Back again to cause more mayhem, are we?",
+    "file": "brothersreturn-bishopkaideus-14"
+  },
+  {
+    "line": "Bishop Kaideus: Hm... Well, you certainly are not, my young apprentice. That much is true...",
+    "file": "brothersreturn-bishopkaideus-15"
+  },
+  {
+    "line": "Bishop Kaideus: Another pair of hands on the task wouldn't hurt, you are right about that...",
+    "file": "brothersreturn-bishopkaideus-16"
+  },
+  {
+    "line": "Bishop Kaideus: Fine! You may inspect the texts, but only if you are very, very careful.",
+    "file": "brothersreturn-bishopkaideus-17"
+  },
+  {
+    "line": "Bishop Kaideus: You recruits are much too excitable, but she is right. Having dedicated my life to this cathedral, I have not been afforded the opportunity to see much of the world beyond these plains.",
+    "file": "brothersreturn-bishopkaideus-18"
+  },
+  {
+    "line": "Bishop Kaideus: So, soldier, why don't you take a look? You've traveled quite a bit, perhaps even to the lands described within. I may not like your methods, but perhaps, just this once, they may prove useful.",
+    "file": "brothersreturn-bishopkaideus-19"
+  },
+  {
+    "line": "Drucksh: Mmmmmgghh... aaauuughh... need... mmgh... more...",
+    "file": "brothersreturn-drucksh-1"
+  },
+  {
+    "line": "Drucksh: Aauuughh... s-something... mmmmgh... to... drink... aaaughh...",
+    "file": "brothersreturn-drucksh-2"
+  },
+  {
+    "line": "Drucksh: Ughhhhhh... W-what is it now?",
+    "file": "brothersreturn-drucksh-3"
+  },
+  {
+    "line": "Drucksh: Aauuughh... W-what d'you want?",
+    "file": "brothersreturn-drucksh-4"
+  },
+  {
+    "line": "Drucksh: Oh, s-shut up. I c-can pay for my own drinks!",
+    "file": "brothersreturn-drucksh-5"
+  },
+  {
+    "line": "Drucksh: So... W-what did you want?",
+    "file": "brothersreturn-drucksh-6"
+  },
+  {
+    "line": "Drucksh: W-will? W-what will?",
+    "file": "brothersreturn-drucksh-7"
+  },
+  {
+    "line": "Drucksh: ...",
+    "file": "brothersreturn-drucksh-8"
+  },
+  {
+    "line": "Drucksh: Oh! Right, the will!",
+    "file": "brothersreturn-drucksh-9"
+  },
+  {
+    "line": "Drucksh: Yeah, there ain't no will, pal. After brother died, those Bovemists came and picked 'im up.",
+    "file": "brothersreturn-drucksh-10"
+  },
+  {
+    "line": "Drucksh: Gave 'im a proper funeral and everything. Shame my dear, oh so dear brother couldn't attend. What kind of person can't be there for their own brother's funeral, y'know?",
+    "file": "brothersreturn-drucksh-11"
+  },
+  {
+    "line": "Drucksh: Well, I couldn't be there either, bein' here and all, but that's besides the point...",
+    "file": "brothersreturn-drucksh-12"
+  },
+  {
+    "line": "Drucksh: Anyway, the Bishop gave me a bit of money for my troubles and sent me on my merry way. Then, I ended up here, and haven't left since!",
+    "file": "brothersreturn-drucksh-13"
+  },
+  {
+    "line": "Drucksh: So, as I already told you... There ain't no will, pal! Forget it.",
+    "file": "brothersreturn-drucksh-14"
+  },
+  {
+    "line": "Drucksh: W-what? Sayleros told you about a will, a-and about money too, t-that brother left us?",
+    "file": "brothersreturn-drucksh-15"
+  },
+  {
+    "line": "Drucksh: So then why did the Bishop...",
+    "file": "brothersreturn-drucksh-16"
+  },
+  {
+    "line": "Drucksh: S-stop! Hold your horses... That would mean...",
+    "file": "brothersreturn-drucksh-17"
+  },
+  {
+    "line": "Drucksh: Hey, soldier! We're leaving, right now! W-we're gonna find that will!",
+    "file": "brothersreturn-drucksh-18"
+  },
+  {
+    "line": "Drucksh: Hey! Priest man, guy, whatever! Where's my brother!",
+    "file": "brothersreturn-drucksh-19"
+  },
+  {
+    "line": "Drucksh: Y-yes, I know all that, y-your priestliness. But where's my brother? I want to see 'im.",
+    "file": "brothersreturn-drucksh-20"
+  },
+  {
+    "line": "Drucksh: Hey! I'm not leaving without my brother! No way, pal!",
+    "file": "brothersreturn-drucksh-21"
+  },
+  {
+    "line": "Drucksh: Now's our chance, pal! Go find my brother in the crypts! I-I'll stay behind, guarding the rear!",
+    "file": "brothersreturn-drucksh-22"
+  },
+  {
+    "line": "Drucksh: Y-you're back! Did you find 'im?",
+    "file": "brothersreturn-drucksh-23"
+  },
+  {
+    "line": "Drucksh: ... B-brother! What are y-you doing here?",
+    "file": "brothersreturn-drucksh-24"
+  },
+  {
+    "line": "Drucksh: W-well... I-I thought I'd take responsibility for our family for once...",
+    "file": "brothersreturn-drucksh-25"
+  },
+  {
+    "line": "Drucksh: He's our brother, your priestliness! Let us w-worry about 'im and you can worry about your great cow in the sky, or whatever it is.",
+    "file": "brothersreturn-drucksh-26"
+  },
+  {
+    "line": "Drucksh: Well, i-if it's for his sake, then I c-can hardly refuse, can I?",
+    "file": "brothersreturn-drucksh-27"
+  },
+  {
+    "line": "Drucksh: Oh, it's you! Aaaagghh... Thank you for what you did for us, it's... mmhhhgg... really appreciated...",
+    "file": "brothersreturn-drucksh-28"
+  },
+  {
+    "line": "Sayleros: Hey! Don't put that down there",
+    "file": "brothersreturn-sayleros-1"
+  },
+  {
+    "line": "Sayleros: Oh, hello there, adventurer! I was just looking for someone like you! My name is Sayleros. I lived in Nemract my whole life, but recently decided to move to Detlas.",
+    "file": "brothersreturn-sayleros-2"
+  },
+  {
+    "line": "Sayleros: You see, my older brother just passed. I would have taken care of it, if only I weren't so busy with the move!",
+    "file": "brothersreturn-sayleros-3"
+  },
+  {
+    "line": "Sayleros: I had to leave it all to my younger brother, Drucksh. He's still in Nemract, but well, he's not the most reliable...",
+    "file": "brothersreturn-sayleros-4"
+  },
+  {
+    "line": "Sayleros: My older brother had amassed quite some wealth before he passed. He should have left us part of it in his will, only I don't exactly trust Drucksh to handle it...",
+    "file": "brothersreturn-sayleros-5"
+  },
+  {
+    "line": "Sayleros: If you could go to Nemract and see if Drucksh has the will, I would be forever in your debt, pal.",
+    "file": "brothersreturn-sayleros-6"
+  },
+  {
+    "line": "Sayleros: Drucksh shouldn't be hard to find, he usually spends his time in the bar in Nemract. Just follow this road out of Detlas to get there.",
+    "file": "brothersreturn-sayleros-7"
+  },
+  {
+    "line": "Sayleros: Thanks again for doing this, pal. Just follow this road out of Detlas to get to Nemract, Drucksh's usually at the bar there.",
+    "file": "brothersreturn-sayleros-8"
+  },
+  {
+    "line": "Sayleros: You found Drucksh? That's great, pal. I wish I could help you, but I'm tied down with the move, so I'll have to leave it to you.",
+    "file": "brothersreturn-sayleros-9"
+  },
+  {
+    "line": "Sayleros: Drucksh! Likewise, what are you doing here?",
+    "file": "brothersreturn-sayleros-10"
+  },
+  {
+    "line": "Sayleros: I thought I wouldn't live to see the day! Here I was, worried Drucksh wouldn't cooperate, but it seems like the two of you've got it all under control after all.",
+    "file": "brothersreturn-sayleros-11"
+  },
+  {
+    "line": "Sayleros: That's right, your priestliness! Here, I'll take the will.",
+    "file": "brothersreturn-sayleros-12"
+  },
+  {
+    "line": "Sayleros: Hey, brother, why don't we head to the ol' watering hole. For old brother's sake.",
+    "file": "brothersreturn-sayleros-13"
+  },
+  {
+    "line": "Sayleros: Please, take these as proof of my gratitude, pal. You really helped us out, in more ways than one.",
+    "file": "brothersreturn-sayleros-14"
+  },
+  {
+    "line": "Sayleros: Ah, it's good to see you again, pal! I apologize for not inviting you to the celebrations, but you seemed rather busy!",
+    "file": "brothersreturn-sayleros-15"
   }
 ]
