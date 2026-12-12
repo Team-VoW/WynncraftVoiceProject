@@ -64,7 +64,11 @@ public class OpenAlPlayer {
     private final SoundPhysicsManager soundPhysics = new SoundPhysicsManager();
 
     public OpenAlPlayer() {
-        executorService = Executors.newCachedThreadPool();
+        executorService = Executors.newCachedThreadPool(runnable -> {
+            Thread thread = new Thread(runnable, "VoW Audio Player");
+            thread.setDaemon(true);
+            return thread;
+        });
         gameSettings = Minecraft.getInstance().options;
         initializeEFX();
     }

@@ -426,6 +426,8 @@ public class AudioDownloader {
         try {
             connection = (HttpURLConnection) new URL(getManifestUrl()).openConnection();
             connection.setRequestMethod("GET");
+            connection.setConnectTimeout(15_000);
+            connection.setReadTimeout(30_000);
 
             // Only worth revalidating if there is actually something on disk to revalidate against.
             String cachedETag = ModCore.config.audioManifestETag;
@@ -512,6 +514,8 @@ public class AudioDownloader {
         try {
             connection = (HttpURLConnection) new URL(getLegacyManifestUrl()).openConnection();
             connection.setRequestMethod("GET");
+            connection.setConnectTimeout(15_000);
+            connection.setReadTimeout(30_000);
             connection.connect();
 
             if (connection.getResponseCode() == HttpURLConnection.HTTP_OK) {

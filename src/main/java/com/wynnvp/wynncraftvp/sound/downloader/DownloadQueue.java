@@ -20,6 +20,9 @@ public class DownloadQueue {
     private PriorityBlockingQueue<DownloadTask> queue;
     private final String audioFolder;
     private final String baseUrl;
+    private static final int CONNECT_TIMEOUT_MS = 15_000;
+    private static final int READ_TIMEOUT_MS = 30_000;
+
     private final ExecutorService executor;
     private final int threadCount = 10;
     private volatile boolean running = false; // To control worker threads
@@ -32,7 +35,12 @@ public class DownloadQueue {
         this.audioFolder = audioFolder;
         this.baseUrl = baseUrl;
         this.queue = new PriorityBlockingQueue<>();
-        this.executor = Executors.newFixedThreadPool(threadCount);
+        // Daemon threads, so a download stuck on a slow connection cannot keep the game from exiting.
+        this.executor = Executors.newFixedThreadPool(threadCount, runnable -> {
+            Thread thread = new Thread(runnable, "VoW Audio Downloader");
+            thread.setDaemon(true);
+            return thread;
+        });
         this.progressToast = new DownloadProgressToast(downloadCount);
     }
 
@@ -114,6 +122,8 @@ public class DownloadQueue {
         try {
             connection = (HttpURLConnection) new URL(fileURL).openConnection();
             connection.setRequestMethod("GET");
+            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            connection.setReadTimeout(READ_TIMEOUT_MS);
             connection.connect();
 
             if (connection.getResponseCode() == HttpURLConnection.HTTP_OK) {
