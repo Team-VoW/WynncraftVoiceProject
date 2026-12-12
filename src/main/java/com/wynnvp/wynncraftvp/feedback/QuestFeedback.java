@@ -68,13 +68,13 @@ public final class QuestFeedback {
                 .removeIf(
                         s -> System.nanoTime() - s.created > Duration.ofHours(2).toNanos()
                                 && !s.busy
-                                && !(Minecraft.getInstance().screen instanceof QuestFeedbackScreen screen
+                                && !(Minecraft.getInstance().gui.screen() instanceof QuestFeedbackScreen screen
                                         && screen.submission() == s));
         for (QuestCompletionTracker.Completion completion : TRACKER.tick()) {
             String quest = completion.quest();
             FeedbackSubmission s = new FeedbackSubmission(completion.id(), quest, completion.completed());
             SUBMISSIONS.put(s.id, s);
-            Minecraft.getInstance().gui.getChat().addMessage(QuestFeedbackChat.prompt(s));
+            Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(QuestFeedbackChat.prompt(s));
         }
     }
 
@@ -83,8 +83,8 @@ public final class QuestFeedback {
         PLAYBACKS.clear();
         TRACKER.reset();
         SUBMISSIONS.clear();
-        if (Minecraft.getInstance().screen instanceof QuestFeedbackScreen)
-            Minecraft.getInstance().setScreen(null);
+        if (Minecraft.getInstance().gui.screen() instanceof QuestFeedbackScreen)
+            Minecraft.getInstance().gui.setScreen(null);
     }
 
     public static void disablePrompts() {
@@ -106,7 +106,7 @@ public final class QuestFeedback {
         }
         if (parts[2].equals("comment") && s.token != null && s.score <= 3) {
             Minecraft.getInstance().execute(() -> {
-                if (active(s)) Minecraft.getInstance().setScreen(new QuestFeedbackScreen(s));
+                if (active(s)) Minecraft.getInstance().gui.setScreen(new QuestFeedbackScreen(s));
             });
         } else {
             try {
@@ -206,6 +206,6 @@ public final class QuestFeedback {
     }
 
     private static void say(Component text) {
-        Minecraft.getInstance().gui.getChat().addMessage(QuestFeedbackChat.message(text));
+        Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(QuestFeedbackChat.message(text));
     }
 }

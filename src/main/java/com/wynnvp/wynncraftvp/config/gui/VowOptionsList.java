@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.EditBox;
@@ -88,7 +88,7 @@ public class VowOptionsList extends ContainerObjectSelectionList<VowOptionsList.
         }
 
         @Override
-        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
             int columnWidth = (getContentWidth() - COLUMN_GAP) / 2;
             int x = getContentX();
             for (int index = 0; index < widgets.size(); index++) {
@@ -100,7 +100,7 @@ public class VowOptionsList extends ContainerObjectSelectionList<VowOptionsList.
                 }
                 widget.setWidth(columnWidth);
                 widget.setPosition(x, centreVertically(widget));
-                widget.render(guiGraphics, mouseX, mouseY, partialTick);
+                widget.extractRenderState(guiGraphics);
                 x += columnWidth + COLUMN_GAP;
             }
         }
@@ -130,9 +130,9 @@ public class VowOptionsList extends ContainerObjectSelectionList<VowOptionsList.
         }
 
         @Override
-        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
             boolean isEnabled = enabled.getAsBoolean();
-            guiGraphics.drawString(
+            guiGraphics.text(
                     font,
                     label,
                     getContentX(),
@@ -145,7 +145,7 @@ public class VowOptionsList extends ContainerObjectSelectionList<VowOptionsList.
             }
             widget.setWidth(Math.max(20, getContentWidth() - LABEL_WIDTH - COLUMN_GAP));
             widget.setPosition(getContentX() + LABEL_WIDTH + COLUMN_GAP, centreVertically(widget));
-            widget.render(guiGraphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(guiGraphics);
         }
 
         @Override
@@ -172,9 +172,9 @@ public class VowOptionsList extends ContainerObjectSelectionList<VowOptionsList.
         }
 
         @Override
-        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
             int textY = getContentY() + Math.max(2, (getContentHeight() - font.lineHeight) / 2);
-            guiGraphics.drawString(font, title, getContentX(), textY, TITLE_COLOR);
+            guiGraphics.text(font, title, getContentX(), textY, TITLE_COLOR);
             int lineStart = getContentX() + font.width(title) + 8;
             int lineY = getContentY() + getContentHeight() / 2;
             if (lineStart < getContentX() + getContentWidth()) {

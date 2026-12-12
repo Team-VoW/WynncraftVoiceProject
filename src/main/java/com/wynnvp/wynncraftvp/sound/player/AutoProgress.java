@@ -83,7 +83,7 @@ public class AutoProgress {
 
         @Override
         public boolean screenOpen() {
-            return Minecraft.getInstance().screen != null;
+            return Minecraft.getInstance().gui.screen() != null;
         }
 
         @Override

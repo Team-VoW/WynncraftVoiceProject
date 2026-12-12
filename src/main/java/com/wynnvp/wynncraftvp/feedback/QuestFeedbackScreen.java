@@ -4,7 +4,7 @@
  */
 package com.wynnvp.wynncraftvp.feedback;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -42,7 +42,7 @@ public final class QuestFeedbackScreen extends Screen {
         submit = addRenderableWidget(Button.builder(Component.literal(error.isEmpty() ? "Submit" : "Retry"), button -> {
                     QuestFeedback.comment(submission, message -> {
                         if (message == null) {
-                            if (minecraft.screen == this) onClose();
+                            if (minecraft.gui.screen() == this) onClose();
                         } else {
                             error = message;
                             submit.setMessage(Component.literal("Retry"));
@@ -63,24 +63,24 @@ public final class QuestFeedbackScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, title, width / 2, 12, 0xFFFFFFFF);
-        graphics.drawCenteredString(
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        graphics.centeredText(font, title, width / 2, 12, 0xFFFFFFFF);
+        graphics.centeredText(
                 font,
                 Component.literal(submission.quest + " · " + submission.score + " / 5"),
                 width / 2,
                 30,
                 0xFFFFFFFF);
-        graphics.drawCenteredString(
+        graphics.centeredText(
                 font, Component.literal(submission.draft.length() + " / 2,000 characters"), width / 2, 48, 0xFFAAAAAA);
         if (!error.isEmpty())
-            graphics.drawWordWrap(font, Component.literal(error), 15, height - 68, width - 30, 0xFFFF9999);
+            graphics.textWithWordWrap(font, Component.literal(error), 15, height - 68, width - 30, 0xFFFF9999);
     }
 
     @Override
     public void onClose() {
-        minecraft.setScreen(null);
+        minecraft.gui.setScreen(null);
     }
 
     @Override

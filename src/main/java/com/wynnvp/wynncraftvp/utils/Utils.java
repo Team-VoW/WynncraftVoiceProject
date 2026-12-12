@@ -77,7 +77,7 @@ public class Utils {
             message.append(Component.literal(text));
         }
 
-        Minecraft.getInstance().gui.getChat().addMessage(message);
+        Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(message);
     }
 
     /**
@@ -106,7 +106,7 @@ public class Utils {
                         .withColor(ChatFormatting.GREEN)
                         .withUnderlined(true)));
 
-        Minecraft.getInstance().gui.getChat().addMessage(message);
+        Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(message);
     }
 
     public static void appendMessageWithLinkAndSend(String text, String url, String clickText) {
@@ -117,12 +117,12 @@ public class Utils {
 
         if (Minecraft.getInstance() != null
                 && Minecraft.getInstance().gui != null
-                && Minecraft.getInstance().gui.getChat() != null) {
+                && Minecraft.getInstance().gui.hud.getChat() != null) {
             MutableComponent mutableText = Component.literal("§r " + text).copy();
             mutableText.append(Component.literal(clickText)
                     .setStyle(mutableText.getStyle().withClickEvent(new ClickEvent.OpenUrl(URI.create(url)))));
 
-            Minecraft.getInstance().gui.getChat().addMessage(mutableText);
+            Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(mutableText);
         }
     }
 

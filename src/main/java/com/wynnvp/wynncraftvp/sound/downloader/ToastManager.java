@@ -4,10 +4,10 @@
  */
 package com.wynnvp.wynncraftvp.sound.downloader;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 public class ToastManager {
     private static ToastManager instance;
@@ -27,7 +27,8 @@ public class ToastManager {
     }
 
     public void displayToast(Component title, Component message) {
-        client.execute(() -> client.getToastManager()
+        client.execute(() -> client.gui
+                .toastManager()
                 .addToast(new SystemToast(new SystemToast.SystemToastId(10000L), title, message)));
     }
 
@@ -57,7 +58,7 @@ public class ToastManager {
 
             currentTimedToast = new TimedToast(action, durationSeconds, titleText, subtitleText);
             currentOnCancel = onCancel;
-            client.getToastManager().addToast(currentTimedToast);
+            client.gui.toastManager().addToast(currentTimedToast);
             isListening = true; // Start listening for key presses
         });
     }
@@ -67,11 +68,11 @@ public class ToastManager {
         if (!isListening || currentTimedToast == null) {
             return;
         }
-        if (isKeyPressed(GLFW.GLFW_KEY_Y)) {
+        if (isKeyPressed(InputConstants.KEY_Y)) {
             // User confirmed; execute action immediately
             currentTimedToast.executeActionAndHide();
             stopListening();
-        } else if (isKeyPressed(GLFW.GLFW_KEY_N)) {
+        } else if (isKeyPressed(InputConstants.KEY_N)) {
             // User declined; do not execute action
             cancelCurrentToast();
             displayToast(Component.literal("Action cancelled"), Component.literal("Did not download VoW audio"));
@@ -103,7 +104,6 @@ public class ToastManager {
 
     // Helper method to check if a key is pressed
     private boolean isKeyPressed(int keyCode) {
-        long windowHandle = client.getWindow().handle();
-        return GLFW.glfwGetKey(windowHandle, keyCode) == GLFW.GLFW_PRESS;
+        return InputConstants.isKeyDown(keyCode);
     }
 }

@@ -11,13 +11,17 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Optional;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -34,7 +38,7 @@ public final class AcousticMaterialTable {
     private static final int CACHE_LIMIT = 4096;
 
     private final MaterialDefinitions definitions;
-    private final Map<SoundType, String> surfaceKeys;
+    private final Map<ResourceKey<BlockSoundSet>, String> surfaceKeys;
     private final Map<BlockState, AcousticMaterial> cache = new IdentityHashMap<>();
 
     /**
@@ -128,12 +132,14 @@ public final class AcousticMaterialTable {
             return AcousticMaterial.TRANSPARENT;
         }
 
-        SoundType soundType = state.getSoundType();
-        if (soundType == SoundType.EMPTY) {
+        // Only the key is needed, so this never touches the registry: block sound sets are data-driven
+        // now and resolving one to its value would need registry access the tracer does not have.
+        Optional<ResourceKey<BlockSoundSet>> soundSet = state.getSounds();
+        if (soundSet.isEmpty()) {
             return AcousticMaterial.TRANSPARENT;
         }
 
-        AcousticMaterial base = definitions.resolve(blockId, surfaceKeys.get(soundType));
+        AcousticMaterial base = definitions.resolve(blockId, surfaceKeys.get(soundSet.get()));
         if (base.isTransparent() || base.mode() == AcousticMaterial.Mode.PASS_THROUGH) {
             return base;
         }
@@ -165,75 +171,170 @@ public final class AcousticMaterialTable {
     }
 
     /**
-     * Sound types are mapped by direct field reference, never by reflection on their names: in a
-     * production build the fields are remapped to intermediary names and a lookup by "STONE" would
-     * find nothing.
+     * Keyed by the block's sound set, which is the closest thing vanilla has to a material. A sound set
+     * missing from here (including a modded or datapack one) falls back to the block's own entry or the
+     * defaults in {@code materials.json}.
      */
-    private static Map<SoundType, String> buildSurfaceKeys() {
-        Map<SoundType, String> keys = new IdentityHashMap<>();
+    private static Map<ResourceKey<BlockSoundSet>, String> buildSurfaceKeys() {
+        Map<ResourceKey<BlockSoundSet>, String> keys = new HashMap<>();
 
-        put(keys, "metal", SoundType.METAL, SoundType.NETHERITE_BLOCK, SoundType.ANVIL, SoundType.CHAIN);
-        put(keys, "metal", SoundType.LODESTONE, SoundType.COPPER, SoundType.COPPER_BULB, SoundType.COPPER_GRATE);
-        put(keys, "metal", SoundType.IRON, SoundType.COPPER_GOLEM_STATUE, SoundType.HEAVY_CORE, SoundType.VAULT);
+        put(
+                keys,
+                "metal",
+                BlockSoundSets.METAL,
+                BlockSoundSets.NETHERITE_BLOCK,
+                BlockSoundSets.ANVIL,
+                BlockSoundSets.CHAIN);
+        put(
+                keys,
+                "metal",
+                BlockSoundSets.LODESTONE,
+                BlockSoundSets.COPPER,
+                BlockSoundSets.COPPER_BULB,
+                BlockSoundSets.COPPER_GRATE);
+        put(
+                keys,
+                "metal",
+                BlockSoundSets.IRON,
+                BlockSoundSets.COPPER_GOLEM_STATUE,
+                BlockSoundSets.HEAVY_CORE,
+                BlockSoundSets.VAULT);
 
-        put(keys, "polished_stone", SoundType.POLISHED_DEEPSLATE, SoundType.POLISHED_TUFF, SoundType.TUFF_BRICKS);
-        put(keys, "polished_stone", SoundType.DEEPSLATE_BRICKS, SoundType.DEEPSLATE_TILES, SoundType.AMETHYST);
-        put(keys, "polished_stone", SoundType.CALCITE, SoundType.RESIN_BRICKS);
+        put(
+                keys,
+                "polished_stone",
+                BlockSoundSets.POLISHED_DEEPSLATE,
+                BlockSoundSets.POLISHED_TUFF,
+                BlockSoundSets.TUFF_BRICKS);
+        put(
+                keys,
+                "polished_stone",
+                BlockSoundSets.DEEPSLATE_BRICKS,
+                BlockSoundSets.DEEPSLATE_TILES,
+                BlockSoundSets.AMETHYST_BLOCK);
+        put(keys, "polished_stone", BlockSoundSets.CALCITE, BlockSoundSets.RESIN_BRICKS);
+        put(keys, "polished_stone", BlockSoundSets.CHISELED_SOULSHALE);
 
-        put(keys, "stone", SoundType.STONE, SoundType.ANCIENT_DEBRIS, SoundType.SPAWNER, SoundType.TRIAL_SPAWNER);
+        put(
+                keys,
+                "stone",
+                BlockSoundSets.STONE,
+                BlockSoundSets.ANCIENT_DEBRIS,
+                BlockSoundSets.SPAWNER,
+                BlockSoundSets.TRIAL_SPAWNER);
 
-        put(keys, "rough_stone", SoundType.DEEPSLATE, SoundType.TUFF, SoundType.BASALT, SoundType.NETHERRACK);
-        put(keys, "rough_stone", SoundType.NETHER_BRICKS, SoundType.DRIPSTONE_BLOCK, SoundType.POINTED_DRIPSTONE);
-        put(keys, "rough_stone", SoundType.MUD_BRICKS, SoundType.NETHER_ORE, SoundType.NETHER_GOLD_ORE);
-        put(keys, "rough_stone", SoundType.GILDED_BLACKSTONE, SoundType.PACKED_MUD);
+        put(
+                keys,
+                "rough_stone",
+                BlockSoundSets.DEEPSLATE,
+                BlockSoundSets.TUFF,
+                BlockSoundSets.BASALT,
+                BlockSoundSets.NETHERRACK);
+        put(
+                keys,
+                "rough_stone",
+                BlockSoundSets.NETHER_BRICKS,
+                BlockSoundSets.DRIPSTONE_BLOCK,
+                BlockSoundSets.POINTED_DRIPSTONE);
+        put(keys, "rough_stone", BlockSoundSets.MUD_BRICKS, BlockSoundSets.NETHER_ORE, BlockSoundSets.NETHER_GOLD_ORE);
+        put(keys, "rough_stone", BlockSoundSets.GILDED_BLACKSTONE, BlockSoundSets.PACKED_MUD);
+        put(keys, "rough_stone", BlockSoundSets.SULFUR, BlockSoundSets.POTENT_SULFUR, BlockSoundSets.SULFUR_SPIKE);
+        put(keys, "rough_stone", BlockSoundSets.CINNABAR);
 
-        put(keys, "glass", SoundType.GLASS);
+        // Ice used the glass sound before it got its own sound sets.
+        put(
+                keys,
+                "glass",
+                BlockSoundSets.GLASS,
+                BlockSoundSets.ICE,
+                BlockSoundSets.PACKED_ICE,
+                BlockSoundSets.BLUE_ICE);
+        put(keys, "glass", BlockSoundSets.FROSTED_ICE, BlockSoundSets.BRITTLE_ICE, BlockSoundSets.ICE_CRYSTAL);
+        put(keys, "glass", BlockSoundSets.ICICLE);
 
-        put(keys, "wood", SoundType.WOOD, SoundType.CHERRY_WOOD, SoundType.BAMBOO_WOOD, SoundType.NETHER_WOOD);
-        put(keys, "wood", SoundType.LADDER, SoundType.STEM, SoundType.WART_BLOCK, SoundType.HANGING_SIGN);
-        put(keys, "wood", SoundType.NETHER_WOOD_HANGING_SIGN, SoundType.BAMBOO_WOOD_HANGING_SIGN);
-        put(keys, "wood", SoundType.CHERRY_WOOD_HANGING_SIGN, SoundType.SHELF, SoundType.CREAKING_HEART);
+        put(
+                keys,
+                "wood",
+                BlockSoundSets.WOOD,
+                BlockSoundSets.CHERRY_WOOD,
+                BlockSoundSets.BAMBOO_WOOD,
+                BlockSoundSets.NETHER_WOOD);
+        put(
+                keys,
+                "wood",
+                BlockSoundSets.LADDER,
+                BlockSoundSets.STEM,
+                BlockSoundSets.WART_BLOCK,
+                BlockSoundSets.HANGING_SIGN);
+        put(keys, "wood", BlockSoundSets.NETHER_WOOD_HANGING_SIGN, BlockSoundSets.BAMBOO_WOOD_HANGING_SIGN);
+        put(keys, "wood", BlockSoundSets.CHERRY_WOOD_HANGING_SIGN, BlockSoundSets.SHELF, BlockSoundSets.CREAKING_HEART);
 
-        put(keys, "light_wood", SoundType.BAMBOO, SoundType.BAMBOO_SAPLING, SoundType.SCAFFOLDING);
-        put(keys, "light_wood", SoundType.CHISELED_BOOKSHELF, SoundType.MANGROVE_ROOTS);
-        put(keys, "light_wood", SoundType.MUDDY_MANGROVE_ROOTS);
+        put(keys, "light_wood", BlockSoundSets.BAMBOO, BlockSoundSets.BAMBOO_SAPLING, BlockSoundSets.SCAFFOLDING);
+        put(keys, "light_wood", BlockSoundSets.CHISELED_BOOKSHELF, BlockSoundSets.MANGROVE_ROOTS);
+        put(keys, "light_wood", BlockSoundSets.MUDDY_MANGROVE_ROOTS);
 
-        put(keys, "organic", SoundType.CORAL_BLOCK, SoundType.SHROOMLIGHT, SoundType.BONE_BLOCK);
-        put(keys, "organic", SoundType.FROGLIGHT, SoundType.SCULK, SoundType.SCULK_CATALYST);
-        put(keys, "organic", SoundType.SCULK_SENSOR, SoundType.SCULK_SHRIEKER, SoundType.RESIN);
-        put(keys, "organic", SoundType.DRIED_GHAST);
+        put(keys, "organic", BlockSoundSets.CORAL_BLOCK, BlockSoundSets.SHROOMLIGHT, BlockSoundSets.BONE_BLOCK);
+        put(keys, "organic", BlockSoundSets.FROGLIGHT, BlockSoundSets.SCULK, BlockSoundSets.SCULK_CATALYST);
+        put(keys, "organic", BlockSoundSets.SCULK_SENSOR, BlockSoundSets.SCULK_SHRIEKER, BlockSoundSets.RESIN);
+        put(keys, "organic", BlockSoundSets.DRIED_GHAST, BlockSoundSets.SHELF_MUSHROOM);
 
-        put(keys, "loose", SoundType.SAND, SoundType.GRAVEL, SoundType.SOUL_SAND, SoundType.SOUL_SOIL);
-        put(keys, "loose", SoundType.MUD, SoundType.SUSPICIOUS_SAND, SoundType.SUSPICIOUS_GRAVEL);
+        put(
+                keys,
+                "loose",
+                BlockSoundSets.SAND,
+                BlockSoundSets.GRAVEL,
+                BlockSoundSets.SOUL_SAND,
+                BlockSoundSets.SOUL_SOIL);
+        put(keys, "loose", BlockSoundSets.MUD, BlockSoundSets.SUSPICIOUS_SAND, BlockSoundSets.SUSPICIOUS_GRAVEL);
 
-        put(keys, "earth", SoundType.GRASS, SoundType.ROOTS, SoundType.NYLIUM, SoundType.MOSS);
-        put(keys, "earth", SoundType.AZALEA, SoundType.FLOWERING_AZALEA, SoundType.FUNGUS);
-        put(keys, "earth", SoundType.ROOTED_DIRT, SoundType.AZALEA_LEAVES, SoundType.CHERRY_LEAVES);
-        put(keys, "earth", SoundType.MOSS_CARPET, SoundType.FROGSPAWN);
+        put(keys, "earth", BlockSoundSets.GRASS, BlockSoundSets.ROOTS, BlockSoundSets.NYLIUM, BlockSoundSets.MOSS);
+        put(keys, "earth", BlockSoundSets.AZALEA, BlockSoundSets.FLOWERING_AZALEA, BlockSoundSets.FUNGUS);
+        put(keys, "earth", BlockSoundSets.ROOTED_DIRT, BlockSoundSets.AZALEA_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        put(keys, "earth", BlockSoundSets.MOSS_CARPET, BlockSoundSets.FROGSPAWN, BlockSoundSets.POPLAR_LEAVES);
 
-        put(keys, "foliage", SoundType.WET_GRASS, SoundType.LILY_PAD, SoundType.SWEET_BERRY_BUSH);
-        put(keys, "foliage", SoundType.CROP, SoundType.HARD_CROP, SoundType.VINE, SoundType.NETHER_WART);
-        put(keys, "foliage", SoundType.NETHER_SPROUTS, SoundType.WEEPING_VINES, SoundType.TWISTING_VINES);
-        put(keys, "foliage", SoundType.HANGING_ROOTS, SoundType.PINK_PETALS, SoundType.LEAF_LITTER);
-        put(keys, "foliage", SoundType.SPORE_BLOSSOM, SoundType.CAVE_VINES, SoundType.GLOW_LICHEN);
-        put(keys, "foliage", SoundType.BIG_DRIPLEAF, SoundType.SMALL_DRIPLEAF, SoundType.SCULK_VEIN);
-        put(keys, "foliage", SoundType.CACTUS_FLOWER, SoundType.CHERRY_SAPLING, SoundType.COBWEB);
+        put(keys, "foliage", BlockSoundSets.WET_GRASS, BlockSoundSets.LILY_PAD, BlockSoundSets.SWEET_BERRY_BUSH);
+        put(
+                keys,
+                "foliage",
+                BlockSoundSets.CROP,
+                BlockSoundSets.HARD_CROP,
+                BlockSoundSets.VINE,
+                BlockSoundSets.NETHER_WART);
+        put(keys, "foliage", BlockSoundSets.NETHER_SPROUTS, BlockSoundSets.WEEPING_VINES);
+        put(keys, "foliage", BlockSoundSets.HANGING_ROOTS, BlockSoundSets.PINK_PETALS, BlockSoundSets.LEAF_LITTER);
+        put(keys, "foliage", BlockSoundSets.SPORE_BLOSSOM, BlockSoundSets.CAVE_VINES, BlockSoundSets.GLOW_LICHEN);
+        put(keys, "foliage", BlockSoundSets.BIG_DRIPLEAF, BlockSoundSets.SMALL_DRIPLEAF, BlockSoundSets.SCULK_VEIN);
+        put(keys, "foliage", BlockSoundSets.CACTUS_FLOWER, BlockSoundSets.CHERRY_SAPLING, BlockSoundSets.COBWEB);
+        put(keys, "foliage", BlockSoundSets.RED_SHRUB);
 
-        put(keys, "cloth", SoundType.WOOL);
+        put(keys, "cloth", BlockSoundSets.WOOL, BlockSoundSets.STRAW_BED);
 
-        put(keys, "soft", SoundType.SLIME_BLOCK, SoundType.HONEY_BLOCK, SoundType.SPONGE, SoundType.WET_SPONGE);
+        put(
+                keys,
+                "soft",
+                BlockSoundSets.SLIME_BLOCK,
+                BlockSoundSets.HONEY_BLOCK,
+                BlockSoundSets.SPONGE,
+                BlockSoundSets.WET_SPONGE);
 
-        put(keys, "snow", SoundType.SNOW, SoundType.POWDER_SNOW);
+        put(keys, "snow", BlockSoundSets.SNOW, BlockSoundSets.POWDER_SNOW);
 
-        put(keys, "trinket", SoundType.CANDLE, SoundType.LANTERN, SoundType.SMALL_AMETHYST_BUD);
-        put(keys, "trinket", SoundType.MEDIUM_AMETHYST_BUD, SoundType.LARGE_AMETHYST_BUD);
-        put(keys, "trinket", SoundType.AMETHYST_CLUSTER, SoundType.DECORATED_POT, SoundType.DECORATED_POT_CRACKED);
+        put(keys, "trinket", BlockSoundSets.CANDLE, BlockSoundSets.LANTERN, BlockSoundSets.SMALL_AMETHYST_BUD);
+        put(keys, "trinket", BlockSoundSets.MEDIUM_AMETHYST_BUD, BlockSoundSets.LARGE_AMETHYST_BUD);
+        put(
+                keys,
+                "trinket",
+                BlockSoundSets.AMETHYST_CLUSTER,
+                BlockSoundSets.DECORATED_POT,
+                BlockSoundSets.DECORATED_POT_CRACKED);
 
         return keys;
     }
 
-    private static void put(Map<SoundType, String> keys, String surface, SoundType... types) {
-        for (SoundType type : types) {
+    @SafeVarargs
+    private static void put(
+            Map<ResourceKey<BlockSoundSet>, String> keys, String surface, ResourceKey<BlockSoundSet>... types) {
+        for (ResourceKey<BlockSoundSet> type : types) {
             keys.put(type, surface);
         }
     }

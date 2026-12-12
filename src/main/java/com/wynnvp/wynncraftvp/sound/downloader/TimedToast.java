@@ -9,7 +9,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
@@ -86,8 +86,8 @@ public class TimedToast implements Toast {
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, Font font, long visibilityTime) {
-        systemToast.render(guiGraphics, font, visibilityTime);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long visibilityTime) {
+        systemToast.extractRenderState(guiGraphics, font, visibilityTime);
     }
 
     @Override

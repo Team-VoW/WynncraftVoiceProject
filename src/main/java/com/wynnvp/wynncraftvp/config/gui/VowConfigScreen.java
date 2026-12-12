@@ -9,9 +9,8 @@ import com.wynnvp.wynncraftvp.config.ConfigChangeApplier;
 import java.util.List;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.tabs.Tab;
+import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.components.tabs.TabManager;
-import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
@@ -32,7 +31,7 @@ public class VowConfigScreen extends Screen {
             this::addRenderableWidget, this::removeWidget, tab -> onTabSelected((VowSettingsTab) tab), tab -> {});
 
     private List<VowSettingsTab> tabs = List.of();
-    private TabNavigationBar tabNavigationBar;
+    private MenuTabBar tabNavigationBar;
     private EditBox searchBox;
 
     public VowConfigScreen(Screen parent) {
@@ -45,9 +44,9 @@ public class VowConfigScreen extends Screen {
         tabs = VowSettings.all(ModCore.config).stream()
                 .map(category -> new VowSettingsTab(minecraft, this, category))
                 .toList();
-        tabNavigationBar = TabNavigationBar.builder(tabManager, width)
-                .addTabs(tabs.toArray(Tab[]::new))
-                .build();
+        MenuTabBar.Builder tabBar = MenuTabBar.builder(tabManager, width);
+        tabs.forEach(tab -> tabBar.addTab(tab.title(), tab));
+        tabNavigationBar = tabBar.build();
         addRenderableWidget(tabNavigationBar);
 
         searchBox = addRenderableWidget(new EditBox(font, SEARCH_WIDTH, SEARCH_HEIGHT, Component.empty()));
@@ -67,8 +66,7 @@ public class VowConfigScreen extends Screen {
         if (tabNavigationBar == null) {
             return;
         }
-        tabNavigationBar.setWidth(width);
-        tabNavigationBar.arrangeElements();
+        tabNavigationBar.arrangeElements(width);
         int top = tabNavigationBar.getRectangle().bottom();
         searchBox.setPosition((width - SEARCH_WIDTH) / 2, top + SEARCH_GAP);
         int contentTop = searchBox.getY() + searchBox.getHeight() + SEARCH_GAP;
@@ -95,7 +93,7 @@ public class VowConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(lastScreen);
+        minecraft.gui.setScreen(lastScreen);
     }
 
     private void onTabSelected(VowSettingsTab tab) {

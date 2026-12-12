@@ -231,7 +231,7 @@ public final class OverlayHandler implements OverlayDialogueListener {
      */
     private static List<DialogueChoiceDetector.Segment> flatten(Component content) {
         List<DialogueChoiceDetector.Segment> segments = new ArrayList<>();
-        content.visit(
+        content.visitUnbounded(
                 (style, text) -> {
                     if (!text.isEmpty()) {
                         segments.add(new DialogueChoiceDetector.Segment(fontName(style), text));

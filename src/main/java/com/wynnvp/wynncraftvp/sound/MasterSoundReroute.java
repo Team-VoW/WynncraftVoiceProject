@@ -49,8 +49,13 @@ public final class MasterSoundReroute {
         }
 
         @Override
-        public WeighedSoundEvents resolve(@NonNull SoundManager manager) {
-            return delegate.resolve(manager);
+        public boolean resolveAndSelectSound(@NonNull SoundManager manager) {
+            return delegate.resolveAndSelectSound(manager);
+        }
+
+        @Override
+        public WeighedSoundEvents getSoundEvent() {
+            return delegate.getSoundEvent();
         }
 
         @Override

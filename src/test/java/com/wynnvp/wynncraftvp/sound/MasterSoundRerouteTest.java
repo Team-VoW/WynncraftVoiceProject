@@ -98,7 +98,12 @@ class MasterSoundRerouteTest {
         }
 
         @Override
-        public WeighedSoundEvents resolve(SoundManager manager) {
+        public boolean resolveAndSelectSound(SoundManager manager) {
+            return false;
+        }
+
+        @Override
+        public WeighedSoundEvents getSoundEvent() {
             return null;
         }
 

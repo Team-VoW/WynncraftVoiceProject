@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
  */
 public record VowCommandSource(Minecraft client) {
     public void sendFeedback(Component message) {
-        client.gui.getChat().addMessage(message);
+        client.gui.hud.getChat().addClientSystemMessage(message);
         client.getNarrator().saySystemChatQueued(message);
     }
 
