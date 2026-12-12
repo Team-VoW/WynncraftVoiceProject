@@ -45,7 +45,8 @@ public class VowSetting {
         return new VowSetting(
                 key,
                 RowSpan.HALF,
-                minecraft -> OptionInstance.createBoolean(OPTION_PREFIX + key, tooltip(key), get.getAsBoolean(), set)
+                minecraft -> OptionInstance.createBoolean(
+                                OPTION_PREFIX + key, tooltip(key), get.getAsBoolean(), set::accept)
                         .createButton(minecraft.options));
     }
 

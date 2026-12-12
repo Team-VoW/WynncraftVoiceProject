@@ -57,12 +57,12 @@ jobs:
           name: Voices of Wynn (fabric) ${{ inputs.tag }}
           version: ${{ inputs.tag }}
           version-type: release
-          game-versions: 1.21.11
+          game-versions: 26.4
           changelog-file: release/CHANGELOG.md
 
           loaders: fabric
           environment: client
-          java: 21
+          java: 25
 
   release-curseforge:
     name: Release existing tag to CurseForge
@@ -94,9 +94,9 @@ jobs:
           name: Voices of Wynn (fabric) ${{ inputs.tag }}
           version: ${{ inputs.tag }}
           version-type: release
-          game-versions: 1.21.11
+          game-versions: 26.4
           changelog-file: release/CHANGELOG.md
 
           loaders: fabric
           environment: client
-          java: 21
+          java: 25

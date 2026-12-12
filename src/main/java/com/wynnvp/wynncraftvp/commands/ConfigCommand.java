@@ -17,7 +17,7 @@ public class ConfigCommand {
                     Minecraft client = context.getSource().getClient();
                     // Deferred, because the chat screen closes right after the command runs and
                     // would replace a screen opened here directly.
-                    client.execute(() -> client.setScreen(new VowConfigScreen(null)));
+                    client.execute(() -> client.gui.setScreen(new VowConfigScreen(null)));
                     return 1;
                 });
 

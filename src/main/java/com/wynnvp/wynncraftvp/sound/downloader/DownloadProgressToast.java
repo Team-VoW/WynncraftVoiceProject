@@ -5,28 +5,27 @@
 package com.wynnvp.wynncraftvp.sound.downloader;
 
 import com.wynnvp.wynncraftvp.ModCore;
+import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
-
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class DownloadProgressToast implements Toast {
     private static final Identifier BACKGROUND_SPRITE =
             Identifier.fromNamespaceAndPath(ModCore.MODID, "toast/download");
     private static final Identifier LOGO_SPRITE = Identifier.fromNamespaceAndPath(ModCore.MODID, "logo");
     private static final Identifier EXPERIENCE_BAR_BACKGROUND_SPRITE =
-            Identifier.fromNamespaceAndPath(ModCore.MODID,"toast/experience_bar_background");
+            Identifier.fromNamespaceAndPath(ModCore.MODID, "toast/experience_bar_background");
     private static final Identifier EXPERIENCE_BAR_PROGRESS_SPRITE =
-            Identifier.fromNamespaceAndPath(ModCore.MODID,"toast/experience_bar_progress");
+            Identifier.fromNamespaceAndPath(ModCore.MODID, "toast/experience_bar_progress");
     private static final Component TITLE_COMPONENT =
             Component.translatable("text.toast.downloadProgress.title").withStyle(ChatFormatting.YELLOW);
 
@@ -38,7 +37,7 @@ public class DownloadProgressToast implements Toast {
 
     public DownloadProgressToast(int maxAmount) {
         this.maxAmount = maxAmount;
-        Minecraft.getInstance().getToastManager().addToast(this);
+        Minecraft.getInstance().gui.toastManager().addToast(this);
         visibility = Visibility.SHOW;
     }
 
@@ -61,15 +60,15 @@ public class DownloadProgressToast implements Toast {
     public void update(@NonNull ToastManager toastManager, long visibilityTime) {}
 
     @Override
-    public void render(GuiGraphics guiGraphics, @NonNull Font font, long visibilityTime) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE, 0, 0, width(), height());
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, LOGO_SPRITE, width()-26, 5, 22, 22, 0.4f);
-        guiGraphics.drawString(font, TITLE_COMPONENT, 8, 5, -1);
-        guiGraphics.drawString(font, progressComponent(), 8, 14, -1);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, 6, 23, width() - 12, 5);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, @NonNull Font font, long visibilityTime) {
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_SPRITE, 0, 0, width(), height());
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, LOGO_SPRITE, width() - 26, 5, 22, 22, 0.4f);
+        guiGraphics.text(font, TITLE_COMPONENT, 8, 5, -1);
+        guiGraphics.text(font, progressComponent(), 8, 14, -1);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, 6, 23, width() - 12, 5);
         if (getCombinedAmount() != 0) {
             guiGraphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     EXPERIENCE_BAR_PROGRESS_SPRITE,
                     width() - 12,
                     5,
@@ -89,7 +88,8 @@ public class DownloadProgressToast implements Toast {
                 maxAmount,
                 Math.round(getProgress() * 1000) / 10f);
         if (failedAmount.get() != 0) {
-            component.append(" ")
+            component
+                    .append(" ")
                     .append(Component.translatable("text.toast.downloadProgress.failed", failedAmount)
                             .withStyle(ChatFormatting.RED));
         }

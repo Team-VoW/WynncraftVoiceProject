@@ -15,7 +15,7 @@ public final class QuestCompletionText {
 
     public static String plainText(Component message) {
         StringBuilder result = new StringBuilder();
-        message.visit(
+        message.visitUnbounded(
                 (style, text) -> {
                     if (style.getFont() instanceof FontDescription.Resource font
                             && font.id().toString().equals("minecraft:space")) {

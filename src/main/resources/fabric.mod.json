@@ -9,6 +9,7 @@
   },
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
+    "java": ">=25",
     "minecraft": "${minecraft_version_range}"
   },
   "description": "Now fabricated.",

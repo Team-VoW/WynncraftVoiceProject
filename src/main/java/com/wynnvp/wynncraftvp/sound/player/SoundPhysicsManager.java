@@ -80,7 +80,7 @@ public final class SoundPhysicsManager {
      * under the floor. Tracing to the body there buries every speaker behind the ground they stand on.
      */
     private static Vec3 listenerPosition(Minecraft minecraft, LocalPlayer player) {
-        Camera camera = minecraft.gameRenderer.getMainCamera();
+        Camera camera = minecraft.gameRenderer.mainCamera();
         return camera.isInitialized() ? camera.position() : player.getEyePosition();
     }
 

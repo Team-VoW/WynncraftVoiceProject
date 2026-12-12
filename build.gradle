@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id "com.diffplug.spotless" version "${spotless_version}"
     id 'com.gradleup.shadow' version '9.3.1'
 }
@@ -25,7 +25,6 @@ version = "3.0.0"
 repositories {
     maven { url "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
     maven { url "https://maven.terraformersmc.com/releases/" }
-    maven { url "https://maven.parchmentmc.org/" }
     maven { url "https://mvn.0110.be/releases" }
 }
 
@@ -94,7 +93,7 @@ allprojects {
 
 shadowJar {
     configurations = [project.configurations.shadow]
-    archiveClassifier.set('')
+    archiveClassifier = "fabric+MC-${minecraft_version}"
 
     // Avoid clashing with any other mod that bundles toml4j unrelocated
     relocate 'com.moandjiezana.toml', 'com.wynnvp.wynncraftvp.shadow.com.moandjiezana.toml'
@@ -105,24 +104,18 @@ shadowJar {
     exclude 'be/tarsos/dsp/io/PipeDecoder*.class'
 }
 
-// Make sure shadowJar runs before remapJar
-remapJar {
-    dependsOn shadowJar
-    input = shadowJar.archiveFile
-    archiveClassifier = "fabric+MC-${minecraft_version}"
+// Minecraft is no longer obfuscated, so there is no remapJar step. The shadow jar is the release
+// artifact; the plain jar (which would lack the bundled libraries) is kept out of the way.
+jar {
+    archiveClassifier = 'slim'
 }
 
-tasks.build.dependsOn(shadowJar)
+tasks.assemble.dependsOn(shadowJar)
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
-    mappings loom.layered() {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${project.parchment_version}@zip")
-    }
-
-    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
 
     shadow 'be.tarsos.dsp:core:2.5'
     shadow 'be.tarsos.dsp:jvm:2.5'
@@ -140,13 +133,13 @@ dependencies {
     }
 
     // Development dependencies
-    modRuntimeOnly "me.djtheredstoner:DevAuth-fabric:${project.devauth_version}"
+    runtimeOnly "me.djtheredstoner:DevAuth-fabric:${project.devauth_version}"
 
     // The mod itself does not use Fabric API, but Mod Menu hard-depends on several of its modules
     // (resource-loader, screen-api, key-binding-api, lifecycle-events), so the dev runtime needs it.
     // Deliberately not on the compile classpath: any accidental net.fabricmc.fabric.api import then
     // fails the build instead of silently bringing the dependency back for users.
-    modRuntimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}+${project.minecraft_version}"
+    runtimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}+${project.minecraft_version}"
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -155,12 +148,12 @@ dependencies {
     // Optional dependencies
     // Mod Menu is only needed to compile ModMenuIntegration. Fabric loads the "modmenu"
     // entrypoint solely when Mod Menu is installed, so the mod runs fine without it.
-    modCompileOnly("com.terraformersmc:modmenu:${mod_menu_version}") {
+    compileOnly("com.terraformersmc:modmenu:${mod_menu_version}") {
         exclude(group: "net.fabricmc.fabric-loader")
         exclude(group: "net.fabricmc.fabric-api")
     }
 
-    modRuntimeOnly("com.terraformersmc:modmenu:${mod_menu_version}") {
+    runtimeOnly("com.terraformersmc:modmenu:${mod_menu_version}") {
         exclude(group: "net.fabricmc.fabric-loader")
         exclude(group: "net.fabricmc.fabric-api")
     }
@@ -241,13 +234,13 @@ test {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 21
+    it.options.release = 25
     options.encoding = 'UTF-8'
 }
 
 java {
     withSourcesJar()
 
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**Voices of Wynn** — Fabric mod for Minecraft 1.21.11. Intercepts chat packets to detect NPC dialogue, matches lines to audio files via `audio_manifest.json`, and plays 3D spatial audio via OpenAL at NPC locations on the Wynncraft MMORPG server.
+**Voices of Wynn** — Fabric mod for Minecraft 26.4 (unobfuscated, Java 25). Intercepts chat packets to detect NPC dialogue, matches lines to audio files via `audio_manifest.json`, and plays 3D spatial audio via OpenAL at NPC locations on the Wynncraft MMORPG server.
 
 ## Commands
 ```bash

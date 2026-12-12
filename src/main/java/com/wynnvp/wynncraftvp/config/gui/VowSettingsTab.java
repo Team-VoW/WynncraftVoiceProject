@@ -9,6 +9,8 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.tabs.Tab;
+import net.minecraft.client.gui.layouts.FrameLayout;
+import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -25,8 +27,7 @@ public final class VowSettingsTab implements Tab {
         list = new VowOptionsList(minecraft, screen);
     }
 
-    @Override
-    public Component getTabTitle() {
+    public Component title() {
         return Component.translatable("wynnvp.config.category." + category.key());
     }
 
@@ -39,6 +40,15 @@ public final class VowSettingsTab implements Tab {
     @Override
     public void visitChildren(Consumer<AbstractWidget> consumer) {
         consumer.accept(list);
+    }
+
+    @Override
+    public Layout getLayout() {
+        // Only screens that nest a tab inside a bigger layout ask for this; ours positions the list
+        // itself in doLayout, so this is just the list in a frame.
+        FrameLayout layout = new FrameLayout();
+        layout.addChild(list);
+        return layout;
     }
 
     @Override
