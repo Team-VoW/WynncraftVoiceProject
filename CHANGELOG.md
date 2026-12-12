@@ -1,3 +1,37 @@
+## [4.0.0](https://github.com/Team-VoW/WynncraftVoiceProject/compare/v3.0.0...v4.0.0) (2026-12-12)
+
+
+### New Features
+
+* **An Iron Heart Part 2:** Added 1 missing Daxe line ([dde409c](https://github.com/Team-VoW/WynncraftVoiceProject/commit/dde409c086f99e59f1b2eee2d2da8ac9bf04aa9d))
+* **Arachnids Ascent:** Replaced Aledar VA ([59d9f17](https://github.com/Team-VoW/WynncraftVoiceProject/commit/59d9f17c413bca1906b41a90ae6d61d1ad68a68b))
+* **Barracks:** Replaced Aledar VA ([edadbeb](https://github.com/Team-VoW/WynncraftVoiceProject/commit/edadbeb71ac1b5d5a2909925f42507f4163d1ba2))
+* **Brothers Return:** Added 70 lines across Sayleros, Drucksh, Bishop Kaideus, Barkeep and Apprentice Arkech ([3c6a9c9](https://github.com/Team-VoW/WynncraftVoiceProject/commit/3c6a9c982cdc20a3a7adcab5976cf4c02dc81319))
+* **Death Whistle:** Re-recorded 2 Witch lines ([ff09e2d](https://github.com/Team-VoW/WynncraftVoiceProject/commit/ff09e2dbcb9d6222a6e59adcf5e973b5d45592db))
+* **Elemental Exercise:** Added 1 missing Captain Ragon line ([68d4210](https://github.com/Team-VoW/WynncraftVoiceProject/commit/68d421009ef21d9bd80c051f9d2d37230c18797d))
+* **Fruma Secret Discoveries:** Added 4 missing Gale lines ([f80c596](https://github.com/Team-VoW/WynncraftVoiceProject/commit/f80c596b5bface2176b9581e283a2ac1443a628d))
+* **Heart of Llevigar:** Added 2 missing Head Engineer lines ([44f8792](https://github.com/Team-VoW/WynncraftVoiceProject/commit/44f879222b5f8509e2d33fbfbd0e41f082c26924))
+* **Infested Pit:** Replaced Aledar VA ([6be22fe](https://github.com/Team-VoW/WynncraftVoiceProject/commit/6be22feb8803641046c8cf94d3a2412265feb545))
+* **Kings Recruit:** Added 12 missing lines from Ragni's King ([571f403](https://github.com/Team-VoW/WynncraftVoiceProject/commit/571f40373e09873420fbae5d50bbda156ef40f20))
+* **Kings Recruit:** Replaced Aledar VA and added missing lines ([aa93538](https://github.com/Team-VoW/WynncraftVoiceProject/commit/aa93538d85b3f5c1b80bb299d983664332fae8e1))
+* **Llevigar:** Re-recorded 3 Llevigar Soldier lines ([d22a6bb](https://github.com/Team-VoW/WynncraftVoiceProject/commit/d22a6bb2d622c2f21f10f15c60f4ab5ce686be55))
+* **Mushroom Man:** Replaced Aledar VA and added 1 missing line ([0151508](https://github.com/Team-VoW/WynncraftVoiceProject/commit/015150841b1482970bbb5fcaf889787f011db370))
+* Switch to using cloudflare R2 instead of JSDelivery for more consistent playback ([542a7fc](https://github.com/Team-VoW/WynncraftVoiceProject/commit/542a7fc8a94e4e8e793e5af3d7d45f40cc7afad2))
+* **Taking the Tower:** Replaced Aledar VA ([cd4f164](https://github.com/Team-VoW/WynncraftVoiceProject/commit/cd4f164a8b9e19d4ff5657c538bffb8310283877))
+* update to Minecraft 26.4 ([#101](https://github.com/Team-VoW/WynncraftVoiceProject/issues/101)) ([f5aa078](https://github.com/Team-VoW/WynncraftVoiceProject/commit/f5aa078f02c982c201d7c61fef739cdde7b703dd))
+
+
+### Bug Fixes
+
+* **Aldorei's Secret Part II:** Fixed 4 lines not playing ([af0d3c3](https://github.com/Team-VoW/WynncraftVoiceProject/commit/af0d3c350f1bd79a83b422644aa08618304afb6a))
+* don't block game shutdown on stalled audio downloads ([9c26482](https://github.com/Team-VoW/WynncraftVoiceProject/commit/9c264828f75ecf10fd4828269b3d4de3fd0c15b3))
+* **Hollow Serenity:** Fixed lines not playing due to stripped em dashes. ([6af3ea4](https://github.com/Team-VoW/WynncraftVoiceProject/commit/6af3ea49fa8e8b1497e548850b5ed267c63cf67c))
+* **Kings Recruit:** Fixes one line from Aledar not playing ([b114362](https://github.com/Team-VoW/WynncraftVoiceProject/commit/b114362f2adb3a27731032c3f398829cf39f3c06))
+* **Kings Recruit:** Normalized volumes ([eb45f93](https://github.com/Team-VoW/WynncraftVoiceProject/commit/eb45f93d948a7ef003ec8348b3cea193b33a5aca))
+* **Taking the Tower:** Voiced the shortened 'weak to Water damage' Aledar line ([3b8415d](https://github.com/Team-VoW/WynncraftVoiceProject/commit/3b8415d9da1822e5b25eddad904283c2653108df))
+* **Tasim:** Replaced shared "..." line with silence ([f500465](https://github.com/Team-VoW/WynncraftVoiceProject/commit/f50046504f5355361d4e32aa0bc890e67b92da34))
+* **Tunnel Trouble:** Renamed Miner Linton to Linton to match in-game name ([21f97b7](https://github.com/Team-VoW/WynncraftVoiceProject/commit/21f97b7bc3b92c240cf5cf84a1d47e8a687a505e))
+
 ## [3.0.0](https://github.com/Team-VoW/WynncraftVoiceProject/compare/v2.2.1...v3.0.0) (2026-10-10)
 
 
@@ -133,6 +167,7 @@
 ### Miscellaneous Chores
 
 * Clean up old duplicate lines in sound registration ([eb04b2c](https://github.com/Team-VoW/WynncraftVoiceProject/commit/eb04b2c13c86922d6efa0d086715b4bee7f8e98f))
+* **release:** v3.0.0 [skip ci] ([10299dd](https://github.com/Team-VoW/WynncraftVoiceProject/commit/10299ddc68c4b0647b10f6fc1470e331b025e58c))
 
 
 ### Code Refactoring
@@ -214,16 +249,4 @@
 ### Code Refactoring
 
 * remove cloth config as a dependency. ([264f0e3](https://github.com/Team-VoW/WynncraftVoiceProject/commit/264f0e3a8a556c92bafb024ee795af1f8c20b80c))
-
-## [2.0.3](https://github.com/Team-VoW/WynncraftVoiceProject/compare/v2.0.2...v2.0.3) (2026-05-30)
-
-
-### Bug Fixes
-
-* Fix latest quest addition not being present in the mod ([a74cb54](https://github.com/Team-VoW/WynncraftVoiceProject/commit/a74cb54489a69b3c45e3e8f342260bdec624e94a))
-
-
-### Miscellaneous Chores
-
-* **release:** v2.0.3 [skip ci] ([685358d](https://github.com/Team-VoW/WynncraftVoiceProject/commit/685358d5f643fbdd4dc0137518e10077052f2a1f))
 
